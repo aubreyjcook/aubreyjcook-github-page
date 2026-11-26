@@ -93,23 +93,13 @@
 
     bootHost.appendChild(boot);
 
-    /* ASCII wordmark */
+    /* Banner */
     var banner = el('figure', 'term-banner');
     var pre = el('pre');
     pre.setAttribute('aria-hidden', 'true');
     pre.textContent = [
-      '   ###   #   # #####  ####  ##### #   #',
-      '  #   #  #   # #     #   # #      # #',
-      '  #####  #   # ####  ####  ###     #',
-      '  #   #  #   # #     #  #  #      # #',
-      '  #   #  #   # #     #   # #     #   #',
-      '  #   #   ###  ##### #   # ##### #   #',
-      '',
-      '              #  ####  ####  #   #',
-      '              # #    #    # #  #',
-      '              # #    #    # ###',
-      '         #    # #    #    # #  #',
-      '          ###   ####  ####  #   #'
+      'Welcome',
+      'Please have a look around.'
     ].join('\n');
 
     var caption = el('figcaption', null, 'AUBREY J COOK \u00b7 PROGRAMMER \u00b7 EST. 2006');

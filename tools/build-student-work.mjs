@@ -1,6 +1,8 @@
 /* ---------------------------------------------------------------------------
    build-student-work.mjs
-   Generates pages/student-work.html from the course data below.
+   Legacy generator for student-work HTML. The live page is now
+   app/student-work/page.tsx — keep this script only if regenerating content
+   to port into that route.
 
    Run from the deploy directory:
        node tools/build-student-work.mjs
@@ -16,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
-const OUT = join(root, 'pages', 'student-work.html');
+const OUT = join(root, 'public', 'pages', 'student-work.html');
 
 const GH = 'https://github.com/aubreyjcook/';
 

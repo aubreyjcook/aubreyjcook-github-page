@@ -30,9 +30,9 @@ const sb = {
 sb.self = sb;
 sb.globalThis = sb;
 
-vm.runInNewContext(readFileSync(join(root, 'pages', 'js-terminal', 'demos', 'registry.js'), 'utf8'), sb, { filename: 'registry.js' });
-vm.runInNewContext(readFileSync(join(root, 'pages', 'js-terminal', 'sandbox-link.js'), 'utf8'), sb, { filename: 'sandbox-link.js' });
-vm.runInNewContext(readFileSync(join(root, 'pages', 'js-terminal', 'worker-sandbox.js'), 'utf8'), sb, { filename: 'worker-sandbox.js' });
+vm.runInNewContext(readFileSync(join(root, 'public', 'js-terminal', 'demos', 'registry.js'), 'utf8'), sb, { filename: 'registry.js' });
+vm.runInNewContext(readFileSync(join(root, 'public', 'js-terminal', 'sandbox-link.js'), 'utf8'), sb, { filename: 'sandbox-link.js' });
+vm.runInNewContext(readFileSync(join(root, 'public', 'js-terminal', 'worker-sandbox.js'), 'utf8'), sb, { filename: 'worker-sandbox.js' });
 
 const { SandboxLink, Demos, Sandbox } = sb;
 
@@ -59,8 +59,8 @@ try { SandboxLink.parseTarget('acme/sandbox@main:../../secret.json'); } catch (e
 check('rejects .. in the manifest path', /cannot contain \.\./.test(traversal), traversal);
 
 console.log('\n=== registration extraction ===');
-const collatzSrc = readFileSync(join(root, 'pages', 'js-terminal', 'demos', 'collatz.js'), 'utf8');
-const typeSrc = readFileSync(join(root, 'pages', 'js-terminal', 'demos', 'type-basics.js'), 'utf8');
+const collatzSrc = readFileSync(join(root, 'public', 'js-terminal', 'demos', 'collatz.js'), 'utf8');
+const typeSrc = readFileSync(join(root, 'public', 'js-terminal', 'demos', 'type-basics.js'), 'utf8');
 const collatzReg = SandboxLink.extractRegistration(collatzSrc);
 const typeReg = SandboxLink.extractRegistration(typeSrc);
 check('collatz name', collatzReg && collatzReg.name === 'collatz', JSON.stringify(collatzReg));

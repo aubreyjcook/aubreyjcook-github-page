@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const file = join(root, 'pages', 'js-terminal', 'worker-sandbox.js');
+const file = join(root, 'public', 'js-terminal', 'worker-sandbox.js');
 const src = readFileSync(file, 'utf8');
 
 let fail = 0;
@@ -159,9 +159,9 @@ for (const [name, body, shouldPass] of guardCases) {
    page loads them — a top-level `return` would be a SyntaxError there */
 console.log('\n=== shipped demo files ===');
 for (const demoFile of [
-  'pages/js-terminal/demos/registry.js',
-  'pages/js-terminal/demos/collatz.js',
-  'pages/js-terminal/demos/type-basics.js',
+  'public/js-terminal/demos/registry.js',
+  'public/js-terminal/demos/collatz.js',
+  'public/js-terminal/demos/type-basics.js',
 ]) {
   const text = readFileSync(join(root, demoFile), 'utf8');
   let parseError = null;
@@ -171,7 +171,7 @@ for (const demoFile of [
   check(demoFile + ': no export statements', !/^\s*export\s/m.test(text));
 }
 
-const registrySrc = readFileSync(join(root, 'pages/js-terminal/demos', 'registry.js'), 'utf8');
+const registrySrc = readFileSync(join(root, 'public/js-terminal/demos', 'registry.js'), 'utf8');
 check('registry counts its own source', /currentScript/.test(registrySrc));
 
 /* GitHub Pages runs this repo through Jekyll, which silently drops any path
@@ -179,20 +179,20 @@ check('registry counts its own source', /currentScript/.test(registrySrc));
    the published site exactly this way, breaking the terminal in production
    while it worked locally. Guard against the name coming back. */
 console.log('\n=== GitHub Pages static-serving guard ===');
-check('.nojekyll exists at the site root', existsSync(join(root, '.nojekyll')));
+check('.nojekyll exists in public/', existsSync(join(root, 'public', '.nojekyll')));
 const underscorePaths = [];
 (function walk(dir) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
-    if (e.name === '.git' || e.name === 'node_modules') continue;
+    if (e.name === '.git' || e.name === 'node_modules' || e.name === '.next' || e.name === 'out') continue;
     const p = join(dir, e.name);
     if (e.name.startsWith('_')) underscorePaths.push(relative(root, p));
     if (e.isDirectory()) walk(p);
   }
-})(root);
+})(join(root, 'public'));
 check('no underscore-prefixed paths that Jekyll would drop', underscorePaths.length === 0,
   underscorePaths.join(', '));
 
-for (const demoFile of ['pages/js-terminal/demos/collatz.js', 'pages/js-terminal/demos/type-basics.js']) {
+for (const demoFile of ['public/js-terminal/demos/collatz.js', 'public/js-terminal/demos/type-basics.js']) {
   const text = readFileSync(join(root, demoFile), 'utf8');
   check(demoFile + ': registers itself', /Demos\.define\(/.test(text));
   check(demoFile + ': has an async demo function', /async function [A-Za-z0-9_$]+\s*\(/.test(text));

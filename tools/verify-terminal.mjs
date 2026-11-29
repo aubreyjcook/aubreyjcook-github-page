@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const src = readFileSync(join(root, 'js', 'site.js'), 'utf8');
+const src = readFileSync(join(root, 'public', 'js', 'site.js'), 'utf8');
 
 /* --- minimal DOM (own text + element children, like a browser) ------------- */
 function El(tag) {

@@ -4,18 +4,20 @@
 > nothing links to it, and GitHub Pages will not render it as a page (no `.html`
 > extension, and it sits outside the navigation). Read it here in the repo.
 
-Everything described below lives in three files, all of which are shared by every
-page on the site:
+The site is a Next.js static export. App Router pages share React chrome; static
+HTML demos under `public/` still load classic scripts:
 
 | File | Role |
 | --- | --- |
-| `js/site.js` | Injects the terminal chrome and implements the command line. |
+| `components/TerminalChrome.tsx` | Terminal chrome on App Router pages. |
+| `public/js/site.js` | Same chrome for static HTML under `public/`. |
 | `styles/site.css` | All terminal styling and the colour tokens. |
-| `js/tailwind-config.js` | Font stacks only. |
+| `public/js/tailwind-config.js` | Font stacks for static HTML (CDN Tailwind). |
+| `tailwind.config.ts` | Font stacks for the Next build. |
 
-There is no build step for the site itself and no dependencies. The pages load
-Tailwind from its CDN, then `styles/site.css` deliberately *overrides* Tailwind's
-utility classes so the whole site reads as one vintage machine.
+Run `npm run build` to produce `out/` for GitHub Pages. `styles/site.css`
+deliberately *overrides* Tailwind utilities so the whole site reads as one
+vintage machine.
 
 `tools/` holds optional Node scripts — they are never shipped to the browser and
 the site does not depend on them:

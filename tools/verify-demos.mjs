@@ -14,8 +14,8 @@ import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const sandboxSrc = readFileSync(join(root, 'pages', 'js-terminal', 'worker-sandbox.js'), 'utf8');
-const typeBasicsSrc = readFileSync(join(root, 'pages', 'js-terminal', 'demos', 'type-basics.js'), 'utf8');
+const sandboxSrc = readFileSync(join(root, 'public', 'js-terminal', 'worker-sandbox.js'), 'utf8');
+const typeBasicsSrc = readFileSync(join(root, 'public', 'js-terminal', 'demos', 'type-basics.js'), 'utf8');
 
 let fail = 0;
 const check = (name, cond, extra) => {
@@ -73,8 +73,8 @@ combined.Error = Error;
 combined.Date = Date;
 combined.globalThis = combined;
 
-const regSrc = readFileSync(join(root, 'pages', 'js-terminal', 'demos', 'registry.js'), 'utf8');
-const collatzSrc = readFileSync(join(root, 'pages', 'js-terminal', 'demos', 'collatz.js'), 'utf8');
+const regSrc = readFileSync(join(root, 'public', 'js-terminal', 'demos', 'registry.js'), 'utf8');
+const collatzSrc = readFileSync(join(root, 'public', 'js-terminal', 'demos', 'collatz.js'), 'utf8');
 
 /* The registry reads each demo file's own text through document.currentScript,
    so the stub must present the file being loaded at that moment. */

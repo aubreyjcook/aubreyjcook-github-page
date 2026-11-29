@@ -147,7 +147,7 @@ function parse(s) {
   return root;
 }
 
-const siteJs = readFileSync(join(root, 'js', 'site.js'), 'utf8');
+const siteJs = readFileSync(join(root, 'public', 'js', 'site.js'), 'utf8');
 let chromeFail = 0;
 const statuses = new Set();
 for (const p of MODERN) {

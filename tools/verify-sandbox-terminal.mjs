@@ -1,4 +1,4 @@
-/* Drives pages/js-terminal/terminal.js against a DOM stub, with the sandbox
+/* Drives public/js-terminal/terminal.js against a DOM stub, with the sandbox
    mocked so behaviour can be asserted deterministically.
    Run from deploy/:  node tools/verify-sandbox-terminal.mjs                   */
 import { readFileSync } from 'node:fs';
@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const src = readFileSync(join(root, 'pages', 'js-terminal', 'terminal.js'), 'utf8');
+const src = readFileSync(join(root, 'public', 'js-terminal', 'terminal.js'), 'utf8');
 
 let fail = 0;
 const check = (name, cond, extra) => {

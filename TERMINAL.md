@@ -245,9 +245,9 @@ so the readout stays short whatever the depth:
 | URL | Status path |
 | --- | --- |
 | `/index.html` | `C:\AUBREY\HOME` |
-| `/pages/about.html` | `C:\AUBREY\HOME\ABOUT` |
-| `/pages/portfolio.html` | `C:\AUBREY\HOME\PORTFOLIO` |
-| `/pages/portfolio/portfolio.html` | `C:\AUBREY\HOME\PORTFOLIO\PORTFOLIO` |
+| `/pages/student-work.html` | `C:\AUBREY\HOME\STUDENT-WORK` |
+| `/pages/repositories.html` | `C:\AUBREY\HOME\REPOSITORIES` |
+| `/pages/js-terminal/js-sandbox-terminal.html` | `C:\AUBREY\HOME\JS-TERMINAL\JS-SANDBOX-TERMINAL` |
 | `/pages/portfolio/personal/school/school.html` | `C:\AUBREY\HOME\PORTFOLIO\PERSONAL\SCHOOL\SCHOOL` |
 | `/pages/portfolio/personal/school/-prg147-/index.html` | `C:\AUBREY\HOME\PORTFOLIO\PERSONAL\SCHOOL\-PRG147-` |
 
@@ -430,7 +430,8 @@ if (!btn || !panel) return;      // <-- early return skipped everything after it
 ```
 
 Everything new now sits *after* that guard and is written defensively, because
-several legacy pages under `pages/templates/` and `pages/portfolio/` have no
+the archived pages under `archive/pre-one-pager/pages/templates/` and the
+standalone PRG-147 exercise pages under `pages/portfolio/` have no
 `#main-content`, no `<footer>` and no nav:
 
 ```js
@@ -626,7 +627,7 @@ restyling anything.
 
 The markup is Tailwind utility soup — `<body class="bg-zinc-950 …">`,
 `class="text-slate-100"`, `class="rounded-xl border-zinc-800"`. Rather than
-rewriting 18 pages, `site.css` re-points those utilities at the terminal palette:
+rewriting every page, `site.css` re-points those utilities at the terminal palette:
 
 ```css
 body.bg-zinc-950 .text-slate-100,
@@ -1071,9 +1072,11 @@ Worth knowing for next time: **the build half kept succeeding throughout**
 (`Found 1 artifact(s)`). Only the deploy half failed, so the logs looked
 alarming while the site content was fine.
 
-One contributing factor is artifact size: `archive/` is 245 files and 32 MB that
-nothing links to, and the deploy branch totals roughly 74 MB. That did not cause
-this wedge, but oversized artifacts make `updating_pages` timeouts more likely.
+One contributing factor is artifact size: `archive/` is ~267 files and ~39 MB
+that nothing links to — the 245-file pre-tailwind snapshot plus the pages moved
+to `archive/pre-one-pager/` during the one-page condensation — and the deploy
+branch totals roughly 74 MB. That did not cause this wedge, but oversized
+artifacts make `updating_pages` timeouts more likely.
 
 ### 7.9 Connecting the terminal to a repository
 

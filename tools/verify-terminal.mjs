@@ -66,11 +66,9 @@ console.log('=== status path per live URL ===');
 const CASES = [
   ['/', 'C:\\AUBREY\\HOME'],
   ['/index.html', 'C:\\AUBREY\\HOME'],
-  ['/pages/about.html', 'C:\\AUBREY\\HOME\\ABOUT'],
   ['/pages/student-work.html', 'C:\\AUBREY\\HOME\\STUDENT-WORK'],
-  ['/pages/resume.html', 'C:\\AUBREY\\HOME\\RESUME'],
-  ['/pages/portfolio.html', 'C:\\AUBREY\\HOME\\PORTFOLIO'],
-  ['/pages/portfolio/portfolio.html', 'C:\\AUBREY\\HOME\\PORTFOLIO\\PORTFOLIO'],
+  ['/pages/repositories.html', 'C:\\AUBREY\\HOME\\REPOSITORIES'],
+  ['/pages/js-terminal/js-sandbox-terminal.html', 'C:\\AUBREY\\HOME\\JS-TERMINAL\\JS-SANDBOX-TERMINAL'],
   ['/pages/portfolio/personal/school/school.html', 'C:\\AUBREY\\HOME\\PORTFOLIO\\PERSONAL\\SCHOOL\\SCHOOL'],
   ['/pages/portfolio/personal/school/-prg147-/index.html', 'C:\\AUBREY\\HOME\\PORTFOLIO\\PERSONAL\\SCHOOL\\-PRG147-'],
   // GitHub Pages project site: the repo name is a leading segment

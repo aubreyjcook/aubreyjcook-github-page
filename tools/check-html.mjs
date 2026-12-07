@@ -1,7 +1,7 @@
 /* Generic HTML page checker.
    Usage (from deploy/):
      node tools/check-html.mjs                       # defaults to the generated student-work page
-     node tools/check-html.mjs pages/quotes.html ...  # any pages
+     node tools/check-html.mjs pages/repositories.html ...  # any pages
 
    Checks, per page: tag balance, id uniqueness, entity validity, local
    asset/href targets, skip link, main landmark, and the shared chrome. */

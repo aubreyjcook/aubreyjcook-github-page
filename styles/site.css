@@ -886,3 +886,63 @@ body.bg-zinc-950 > footer p::before {
     transform: none;
   }
 }
+
+/* =========================================================================
+   Contact form (pages/contact.html + js/contact-form.js)
+   The bridge themes text utilities only, so form controls get their own
+   rules here. Palette stays the same: no new colour values.
+   ========================================================================= */
+
+#contact-form label {
+  font-family: var(--term-font);
+  letter-spacing: 0.02em;
+}
+
+#contact-form input[type='text'],
+#contact-form input[type='email'],
+#contact-form input[type='tel'],
+#contact-form select,
+#contact-form textarea {
+  border: 1px solid var(--term-border);
+  border-radius: 0;
+  background: var(--term-bg-sunken);
+  padding: 0.55rem 0.7rem;
+  font-family: var(--term-font);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--term-fg);
+}
+
+#contact-form input::placeholder,
+#contact-form textarea::placeholder {
+  color: var(--term-fg-faint);
+}
+
+#contact-form input:focus,
+#contact-form select:focus,
+#contact-form textarea:focus {
+  outline: none;
+  border-color: var(--term-accent-deep);
+  box-shadow: 0 0 0 1px var(--term-accent-deep), 0 0 12px var(--term-glow);
+}
+
+#contact-form select option {
+  background: var(--term-bg-sunken);
+  color: var(--term-fg);
+}
+
+#cf-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#cf-status.is-ok {
+  color: var(--term-accent);
+}
+
+/* reverse-video error, matching the terminal's warn state */
+#cf-status.is-err {
+  color: var(--term-fg);
+  background: var(--term-accent-wash);
+  padding: 0.5rem 0.75rem;
+}

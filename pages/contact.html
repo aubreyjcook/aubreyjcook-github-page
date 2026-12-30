@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Aubrey J Cook</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../styles/site.css">
+</head>
+<body class="flex min-h-screen flex-col bg-zinc-950 font-sans text-slate-100 antialiased">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-cyan-400 focus:px-3 focus:py-2 focus:text-black">Skip to content</a>
+  <header class="sticky top-0 z-50 border-b border-zinc-800 bg-zinc-950/85 backdrop-blur">
+    <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4">
+      <a href="../index.html" class="min-w-0">
+        <span class="block text-lg font-bold tracking-tight text-slate-100">Aubrey J Cook</span>
+        <span class="block text-[11px] uppercase tracking-[0.22em] text-slate-500">Programmer</span>
+      </a>
+      <nav class="hidden items-center gap-6 text-sm md:flex" aria-label="Primary">
+        <a href="../index.html" class="text-slate-400 transition hover:text-slate-100">Home</a>
+        <a href="../index.html#portfolio" class="text-slate-400 transition hover:text-slate-100">Portfolio</a>
+        <a href="../index.html#services" class="text-slate-400 transition hover:text-slate-100">Services</a>
+        <a href="../index.html#experience" class="text-slate-400 transition hover:text-slate-100">Experience</a>
+        <a href="../index.html#education" class="text-slate-400 transition hover:text-slate-100">Education</a>
+        <a href="../files/Aubrey_Cook_Resume dotcom-001.pdf" target="_blank" rel="noopener noreferrer" class="text-slate-400 transition hover:text-slate-100">Resume</a>
+      </nav>
+      <button type="button" id="nav-toggle" class="inline-flex items-center justify-center rounded-md border border-zinc-700 p-2 text-slate-300 md:hidden" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <nav id="mobile-nav" class="hidden border-t border-zinc-800 px-4 py-3 md:hidden" aria-label="Mobile">
+      <div class="mx-auto flex max-w-5xl flex-col gap-3 text-sm">
+        <a href="../index.html" class="text-slate-400">Home</a>
+        <a href="../index.html#portfolio" class="text-slate-400">Portfolio</a>
+        <a href="../index.html#services" class="text-slate-400">Services</a>
+        <a href="../index.html#experience" class="text-slate-400">Experience</a>
+        <a href="../index.html#education" class="text-slate-400">Education</a>
+        <a href="../files/Aubrey_Cook_Resume dotcom-001.pdf" target="_blank" rel="noopener noreferrer" class="text-slate-400">Resume</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="mx-auto w-full max-w-3xl flex-1 px-4 py-12 md:py-16">
+    <p class="text-sm"><a href="../index.html#contact" class="text-cyan-400 hover:underline">&larr; Back</a></p>
+    <h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-100">Contact</h1>
+    <p class="mt-4 text-slate-400">Tell Aubrey what you need built, fixed, or maintained. Submissions are emailed to <a href="mailto:aubreyjcook.contact@gmail.com" class="text-cyan-400 hover:underline">aubreyjcook.contact@gmail.com</a>.</p>
+
+    <form id="contact-form" class="mt-8" novalidate>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label for="cf-name" class="block text-sm text-slate-300">Name <span aria-hidden="true">*</span></label>
+          <input type="text" id="cf-name" name="name" required autocomplete="name" class="mt-2 w-full" placeholder="Your name">
+        </div>
+        <div>
+          <label for="cf-email" class="block text-sm text-slate-300">Email <span aria-hidden="true">*</span></label>
+          <input type="email" id="cf-email" name="email" required autocomplete="email" class="mt-2 w-full" placeholder="you@example.com">
+        </div>
+      </div>
+      <div class="mt-5 grid gap-5 sm:grid-cols-2">
+        <div>
+          <label for="cf-phone" class="block text-sm text-slate-300">Phone <span class="text-slate-500">(optional)</span></label>
+          <input type="tel" id="cf-phone" name="phone" autocomplete="tel" class="mt-2 w-full" placeholder="+1 555 000 0000">
+        </div>
+        <div>
+          <label for="cf-service" class="block text-sm text-slate-300">Service</label>
+          <select id="cf-service" name="service" class="mt-2 w-full">
+            <option value="website">Website</option>
+            <option value="web-app">Web App</option>
+            <option value="ai-audit">AI upgrade audit</option>
+            <option value="maintenance">Website Maintenance</option>
+            <option value="ai-implementation">AI implementation</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="mt-5">
+        <label for="cf-description" class="block text-sm text-slate-300">Describe your request <span aria-hidden="true">*</span></label>
+        <textarea id="cf-description" name="description" rows="6" required class="mt-2 w-full" placeholder="What are you looking to build, fix, or maintain?"></textarea>
+      </div>
+      <div class="sr-only" aria-hidden="true">
+        <label for="cf-gotcha">Leave this field empty</label>
+        <input type="text" id="cf-gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
+      </div>
+      <button type="submit" id="cf-submit" class="mt-6 inline-flex items-center rounded-md bg-cyan-400 px-4 py-2 text-sm font-semibold text-zinc-950 transition hover:bg-cyan-300">Send request</button>
+      <p id="cf-status" class="mt-4 text-sm" aria-live="polite" role="status"></p>
+    </form>
+
+    <p class="mt-6 text-xs text-slate-500">Prefer plain email? Write to <a href="mailto:aubreyjcook.contact@gmail.com" class="text-cyan-400 hover:underline">aubreyjcook.contact@gmail.com</a> directly.</p>
+  </main>
+
+  <footer class="border-t border-zinc-800">
+    <div class="mx-auto flex max-w-5xl flex-col items-center gap-3 px-4 py-8 text-center">
+      <div class="flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm text-slate-400">
+        <a class="transition hover:text-cyan-400" href="https://github.com/aubreyjcook" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="transition hover:text-cyan-400" href="https://www.linkedin.com/in/aubrey-cook-9b6922152/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="transition hover:text-cyan-400" href="mailto:aubreyjcook.contact@gmail.com">Send Email</a>
+      </div>
+      <p class="text-xs italic text-slate-500">“Computers are like old testament gods. Lots of rules, and no mercy.”</p>
+    </div>
+  </footer>
+  <script src="../js/contact-form.js"></script>
+  <script src="../js/site.js"></script>
+</body>
+</html>

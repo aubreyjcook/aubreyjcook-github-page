@@ -25,6 +25,7 @@ the site does not depend on them:
 | `tools/build-student-work.mjs` | Generates `pages/student-work.html` from `tools/student-work.template.html` plus the course data at the top of the script. |
 | `tools/check-html.mjs` | Generic page checker: tag balance, unique ids, entity validity, local targets, in-page anchors, landmarks. Takes file arguments; defaults to the generated page. |
 | `tools/verify-terminal.mjs` | Runs the real `js/site.js` against a DOM stub; asserts the status path for every real URL shape, the reduced-motion path, and the typed heading. |
+| `tools/verify-contact-form.mjs` | Drives the real `js/contact-form.js` against a DOM stub: validation, honeypot, the Formspree POST, the mailto fallback, and the services-section wiring. |
 | `tools/verify-sandbox-terminal.mjs` | Drives the sandbox terminal widget: commands, output styles, history, interactive prompts, busy guards. |
 | `tools/verify-sandbox-worker.mjs` | Import rewriting, the module-syntax guard, and that the shipped demo files are valid classic scripts. |
 | `tools/verify-demos.mjs` | Drives the real `Sandbox.run` and executes both shipped demos — the strongest of the three. |
@@ -34,8 +35,9 @@ the site does not depend on them:
 ```sh
 # from the deploy directory
 node tools/build-student-work.mjs         # regenerate the student-work page
-node tools/check-html.mjs pages/quotes.html
+node tools/check-html.mjs pages/repositories.html
 node tools/verify-terminal.mjs            # status strip behaviour + status paths
+node tools/verify-contact-form.mjs        # services section + contact form
 node tools/verify-sandbox-terminal.mjs    # sandbox terminal widget
 node tools/verify-sandbox-worker.mjs      # worker bootstrap + import rewriting
 node tools/verify-demos.mjs               # run the shipped demos for real
@@ -1191,4 +1193,61 @@ to do the same.
 This repository's root `sandbox.json` lists the two built-in demos, so
 `connect <owner>/<this-repo>` is a working example. The same instructions are
 the header comment of `pages/js-terminal/sandbox-link.js`.
+
+---
+
+## 8. Services & contact form
+
+Two additions that sit on top of the one-pager chrome, both following the same
+no-build-step rules.
+
+### 8.1 Services section
+
+`index.html` has a `#services` section between `#portfolio` and `#experience`,
+plus a "Services" link in every header nav (the deep pages point at
+`index.html#services`). Five cards, fixed prices, one CTA each:
+
+| Service | Price | CTA target |
+| --- | --- | --- |
+| Website | $100 | `pages/contact.html?service=website` |
+| Web App | $250 | `pages/contact.html?service=web-app` |
+| AI upgrade audit | $500 | `pages/contact.html?service=ai-audit` |
+| Website Maintenance | $500 each month | `pages/contact.html?service=maintenance` |
+| AI implementation | $1000 | `pages/contact.html?service=ai-implementation` |
+
+The `#contact` section's "Send a project request" button also lands on the
+form page. `tools/verify-contact-form.mjs` asserts all five cards, prices, and
+CTA hrefs, so edits to pricing or labels fail the suite if the tool is not
+updated alongside.
+
+### 8.2 Contact form
+
+`pages/contact.html` is a standard chrome page (header/nav/footer, terminal
+strip, typing `h1`). The form collects name (required), email (required),
+phone (optional), a service dropdown, and a description (required), plus a
+hidden honeypot field `_gotcha` for spam.
+
+`js/contact-form.js` — loaded only by that page, before `js/site.js` — does
+everything else:
+
+- preselects the dropdown from `?service=` (unknown values fall to "other")
+- validates client-side and focuses the first invalid field
+- `POST`s JSON to Formspree, which emails the submission to the address in
+  `CONFIG.EMAIL_TO`
+- shows inline success/error states, with a prebuilt `mailto:` fallback link
+  on failure
+- aborts silently when the honeypot is filled
+
+**Setup (one-time).** Create a form at formspree.io (free tier: 50 submissions
+a month), confirm `aubreyjcook.contact@gmail.com`, and paste the form id into
+`CONFIG.FORMSPREE_ID` in `js/contact-form.js`. Until then the placeholder id
+makes every submit land in the error state with the mailto fallback, so the
+form is never a dead end. The same script is driven by
+`tools/verify-contact-form.mjs`; it asserts the placeholder until you paste
+the real id, so expect that one line of the tool to need updating at setup.
+
+Form control styling lives at the bottom of `styles/site.css` (the bridge
+themes text utilities only). The global `/` command-line shortcut in
+`site.js` already ignores keystrokes in `INPUT`/`TEXTAREA` elements, so typing
+in the form can never open the terminal.
 

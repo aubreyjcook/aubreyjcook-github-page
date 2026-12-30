@@ -3,9 +3,11 @@
 Personal website, served from GitHub Pages.
 
 A single-page portfolio site: one `index.html` holding the bio, skills,
-portfolio, experience, education, and contact sections. The portfolio is the
-main emphasis — professional work, personal projects, and deep links into the
-sandbox terminal and the preserved school-work tree.
+portfolio, services (fixed-price offerings with per-service CTAs), experience,
+education, and contact sections. The portfolio is the main emphasis — with
+deep links into the sandbox terminal and the preserved school-work tree.
+`pages/contact.html` is a project-request form that emails submissions to
+aubreyjcook.contact@gmail.com through Formspree.
 
 The pages cut during the one-page condensation live in
 `archive/pre-one-pager/` (with the older revision in `archive/pre-tailwind/`);

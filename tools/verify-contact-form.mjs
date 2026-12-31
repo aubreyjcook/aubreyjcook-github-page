@@ -219,7 +219,7 @@ console.log('\n=== exposed config ===');
   const c = run('');
   check('email target', c.api && c.api.config.EMAIL_TO === 'aubreyjcook.contact@gmail.com');
   check('endpoint derived from config', c.api && c.api.endpoint === 'https://formspree.io/f/' + c.api.config.FORMSPREE_ID);
-  check('form id is a placeholder until configured', c.api && c.api.config.FORMSPREE_ID === 'REPLACE_ME');
+  check('form id configured (not the placeholder)', c.api && c.api.config.FORMSPREE_ID !== 'REPLACE_ME' && /^[a-z0-9]+$/i.test(c.api.config.FORMSPREE_ID), c.api && c.api.config.FORMSPREE_ID);
 }
 
 console.log('\n' + (fail ? fail + ' FAILURE(S)' : 'ALL CHECKS PASSED'));

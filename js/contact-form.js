@@ -12,7 +12,7 @@
 
   var CONFIG = {
     EMAIL_TO: 'aubreyjcook.contact@gmail.com',
-    FORMSPREE_ID: 'REPLACE_ME' // paste the real form id here
+    FORMSPREE_ID: 'mgayqzgq' // the segment after https://formspree.io/f/
   };
 
   var ENDPOINT = 'https://formspree.io/f/' + CONFIG.FORMSPREE_ID;

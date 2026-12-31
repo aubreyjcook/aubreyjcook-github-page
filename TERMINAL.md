@@ -1238,13 +1238,11 @@ everything else:
   on failure
 - aborts silently when the honeypot is filled
 
-**Setup (one-time).** Create a form at formspree.io (free tier: 50 submissions
-a month), confirm `aubreyjcook.contact@gmail.com`, and paste the form id into
-`CONFIG.FORMSPREE_ID` in `js/contact-form.js`. Until then the placeholder id
-makes every submit land in the error state with the mailto fallback, so the
-form is never a dead end. The same script is driven by
-`tools/verify-contact-form.mjs`; it asserts the placeholder until you paste
-the real id, so expect that one line of the tool to need updating at setup.
+**Setup (done).** The form id (`mgayqzgq`, the segment after
+`https://formspree.io/f/`) is set in `CONFIG.FORMSPREE_ID` in
+`js/contact-form.js`; the endpoint is built from it. The same script is
+driven by `tools/verify-contact-form.mjs`, which asserts the id is configured
+rather than left as the placeholder.
 
 Form control styling lives at the bottom of `styles/site.css` (the bridge
 themes text utilities only). The global `/` command-line shortcut in
